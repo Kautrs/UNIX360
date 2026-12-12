@@ -70,4 +70,9 @@ Este repositorio representa la síntesis final de múltiples iteraciones de dise
 
 Para garantizar la máxima velocidad de adopción y eliminar cualquier barrera legal o institucional, tanto la especificación matemática de **UNIX-360** como esta implementación de referencia se liberan al **Dominio Público bajo la licencia CC0 1.0 Universal**. 
 
-Cualquier desarrollador, institución o sistema puede implementar, traducir o integrar este estándar sin restricciones. El tiempo pertenece a todos.
+Cualquier desarrollador, institución o sistema puede implementar, traducir o integrar este estándar sin restricciones.
+
+Para garantizar la máxima velocidad de adopción y eliminar cualquier barrera legal o institucional, tanto la especificación matemática de **UNIX-360** como esta implementación de referencia se liberan al **Dominio Público bajo la licencia CC0 1.0 Universal**.
+
+La arquitectura teórica, los parámetros astronómicos y la dirección del sistema fueron diseñados por el autor, mientras que la implementación del código fue asistida mediante inteligencia artificial. Dado que los modelos de IA se nutren del conocimiento colectivo de la humanidad, el código resultante se devuelve íntegramente al dominio público sin reclamación de derechos de autor. El tiempo y las herramientas para medirlo pertenecen a todos.
+
