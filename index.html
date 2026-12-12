@@ -1,0 +1,665 @@
+<!-- === PARTE 1/10: Cabecera y Estilos del Contenedor Principal === -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C360 · Suite Unificada</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #090d16; }
+  iframe.vista {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+  }
+  iframe.vista.activa {
+    display: block;
+  }
+
+<!-- === PARTE 2/10: Estilos del Botón Flotante de Cambio === -->
+  #btn-cambiar {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 9999;
+    background: rgba(17, 24, 39, 0.85);
+    color: #f0f4f8;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  #btn-cambiar:hover {
+    border-color: #38bdf8;
+    background: rgba(30, 41, 59, 0.95);
+    transform: translateY(-1px);
+  }
+</style>
+</head>
+<body>
+
+<button id="btn-cambiar" onclick="siguienteVista()">Vista 1/3 · Minimalista ↻</button>
+
+<!-- === PARTE 3/10: VISTA 1 - Minimalista (Inicio) === -->
+<iframe id="v0" class="vista activa" srcdoc='
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C360</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d10;color:#eef2f6;font:600 clamp(2rem,8vw,4.5rem)/1.1 ui-monospace,SFMono-Regular,Menlo,monospace}
+  main{text-align:center}
+  small{display:block;margin-top:.8rem;font-size:.9rem;font-weight:400;opacity:.65}
+</style>
+<main><div id="o"></div><small id="s"></small></main>
+<script>
+const M=["Unario","Binario","Ternario","Cuaternario","Quinario","Senario","Septenario","Octonario","Novenario","Decenario","Undecenario","Duodenario"];
+const R=Math.PI/180,mod=(a,b)=>((a%b)+b)%b;
+
+<!-- === PARTE 4/10: VISTA 1 - Lógica y Cierre === -->
+function sol(ms){
+  const d=ms/864e5-10957.5;
+  const g=mod(357.52911+.98560028*d,360)*R;
+  const q=mod(280.46646+.98564736*d,360);
+  const lon=mod(q+1.914602*Math.sin(g)+.019993*Math.sin(2*g)+.000289*Math.sin(3*g),360);
+  const au=1.00014-.01671*Math.cos(g)-.00014*Math.cos(2*g);
+  return{lon,au,g:mod(g/R,360)};
+}
+function emoji(lon,g){
+  const near=(a,b)=>Math.abs(mod(a-b+180,360)-180)<.6;
+  if(near(g,0))return["🔥","Perihelio"];
+  if(near(g,180))return["❄️","Afelio"];
+  if(near(lon,0))return["🟢","Equinoccio 0°"];
+  if(near(lon,90))return["🟡","Solsticio 90°"];
+  if(near(lon,180))return["🟠","Equinoccio 180°"];
+  if(near(lon,270))return["🔵","Solsticio 270°"];
+  if(lon<90)return["🟢","0°–90°"];
+  if(lon<180)return["🟡","90°–180°"];
+  if(lon<270)return["🟠","180°–270°"];
+  return["🔵","270°–360°"];
+}
+function tick(){
+  const now=Date.now();
+  const dias=Math.floor(now/864e5);
+  const c=Math.floor(dias/360);
+  const m=Math.floor(mod(dias,360)/30)+1;
+  const d=mod(dias,30)+1;
+  const {lon,au,g}=sol(now);
+  const [em,fase]=emoji(lon,g);
+  o.textContent=`C${c}.${m}.${d} ${em}`;
+  s.textContent=`${M[m-1]} · λ ${lon.toFixed(2)}° · ${au.toFixed(4)} UA · ${fase}`;
+}
+tick();
+setInterval(tick,1000);
+</script>
+'></iframe>
+
+
+<!-- === PARTE 5/10: VISTA 2 - Círculo de 360° (Estilos y Estructura) === -->
+<iframe id="v1" class="vista" srcdoc='
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIX-360 | Sistema Operativo del Tiempo</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --card: #131722;
+    --text: #f0f4f8;
+    --muted: #8a94a6;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background 1.5s ease;
+  }
+  .container {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.07);
+    color: var(--accent);
+  }
+  .ring-wrap {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto 24px;
+  }
+  svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .center-info {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .degree {
+    font-size: 3.4rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cycle-label {
+    font-size: 0.95rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+  .date-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin: 12px 0 20px;
+    background: rgba(255,255,255,0.06);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    text-align: left;
+    font-size: 0.82rem;
+  }
+  .cell {
+    background: rgba(0,0,0,0.25);
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .cell span { display: block; color: var(--muted); font-size: 0.72rem; margin-bottom: 3px; }
+  .cell strong { font-size: 0.92rem; }
+  .controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  button {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.78rem;
+  }
+  button:hover { background: rgba(255,255,255,0.15); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <span>UNIX-360 OS</span>
+    <span class="badge" id="seasonBadge">ESTACIÓN</span>
+  </div>
+
+  <div class="ring-wrap">
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+      <circle id="progressArc" cx="100" cy="100" r="84" fill="none" stroke="#38bdf8" stroke-width="10"
+              stroke-dasharray="527.79" stroke-dashoffset="527.79" stroke-linecap="round"/>
+      <circle id="orb" cx="184" cy="100" r="8" fill="#ffffff"/>
+    </svg>
+    <div class="center-info">
+      <div class="degree" id="degText">0°</div>
+      <div class="cycle-label" id="cycleText">CICLO 0</div>
+    </div>
+  </div>
+
+  <div class="date-title" id="dateTitle">Unario 1</div>
+  <div class="status-pill" id="workStatus">DÍA DE TRABAJO (1/3)</div>
+
+  <div class="grid">
+    <div class="cell"><span>DÉCADA DEL MES</span><strong id="decadeText">1ª Década</strong></div>
+    <div class="cell"><span>REGLA DE 72 CICLOS</span><strong id="resetText">Faltan 15 ciclos</strong></div>
+    <div class="cell"><span>EVENTO ORBITAL</span><strong id="orbitalText">Solsticio en 10d</strong></div>
+    <div class="cell"><span>UNIX TIMESTAMP</span><strong id="unixText">0</strong></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="shiftDays(-1)">-1 Día</button>
+    <button onclick="shiftDays(0)">Hoy (Real)</button>
+    <button onclick="shiftDays(1)">+1 Día</button>
+  </div>
+</div>
+
+<!-- === PARTES 6 y 7/10 BLINDADAS: VISTA 2 - Motor Astronómico Real === -->
+<script>
+const MESES = [
+  "Unario", "Binario", "Ternario", "Cuaternario", "Quinario", "Senario",
+  "Septenario", "Octonario", "Nonario", "Decenario", "Undecenario", "Duodenario"
+];
+
+// Ordenado por cuadrantes eclípticos reales: 0° (Primavera), 90° (Verano), 180° (Otoño), 270° (Invierno)
+const ESTACIONES_ECLIPTICAS = [
+  { name: "BROTE / PRIMAVERA", color: "#4ade80", bg: "#081a12", nextEvent: "Solsticio Verano", targetDeg: 90 },
+  { name: "SOL ALTO / VERANO", color: "#facc15", bg: "#1c1808", nextEvent: "Equinoccio Otoño", targetDeg: 180 },
+  { name: "CAÍDA / OTOÑO", color: "#fb923c", bg: "#1d1108", nextEvent: "Solsticio Invierno", targetDeg: 270 },
+  { name: "FRÍO / INVIERNO", color: "#38bdf8", bg: "#08121e", nextEvent: "Equinoccio Vernal", targetDeg: 0 }
+];
+
+const DAY_MS = 86400000;
+const RAD = Math.PI / 180;
+const mod = (a, b) => ((a % b) + b) % b;
+
+// Ecuación orbital exacta (idéntica a Vistas 1 y 3)
+function getSolarLongitude(ms) {
+  const d = ms / DAY_MS - 10957.5; // Días desde J2000.0
+  const g = mod(357.52911 + 0.98560028 * d, 360) * RAD;
+  const q = mod(280.46646 + 0.98564736 * d, 360);
+  const lam = q + 1.914602 * Math.sin(g) + 0.019993 * Math.sin(2 * g) + 0.000289 * Math.sin(3 * g);
+  return mod(lam, 360);
+}
+
+// Convergencia iterativa para hallar el segundo exacto del próximo solsticio/equinoccio
+function findNextCardinalMs(nowMs, targetDeg) {
+  const currentLon = getSolarLongitude(nowMs);
+  const degRemaining = mod(targetDeg - currentLon, 360) || 360;
+  let estMs = nowMs + (degRemaining / 0.98564736) * DAY_MS;
+
+  for (let i = 0; i < 6; i++) {
+    const diff = ((getSolarLongitude(estMs) - targetDeg + 540) % 360) - 180;
+    estMs -= (diff / 0.98564736) * DAY_MS;
+  }
+  return estMs;
+}
+
+let dayOffset = 0;
+
+function shiftDays(delta) {
+  dayOffset = delta === 0 ? 0 : dayOffset + delta;
+  render();
+}
+
+function render() {
+  const nowMs = Date.now() + (dayOffset * DAY_MS);
+  const nowSec = Math.floor(nowMs / 1000);
+  const totalDays = Math.floor(nowMs / DAY_MS);
+
+  // 1. Capa Civil Determinista UNIX-360
+  const cycle = Math.floor(totalDays / 360);
+  const dayOfYear = mod(totalDays, 360); // 0° a 359°
+  const monthIdx = Math.floor(dayOfYear / 30);
+  const dayOfMonth = (dayOfYear % 30) + 1;
+  const decade = Math.ceil(dayOfMonth / 10);
+  const dayInDecade = dayOfMonth % 10;
+
+  // Estándar laboral: 3 trabajo, 0.5 pausa, 3 trabajo, 3 descanso
+  let status = "";
+  let statusColor = "#f0f4f8";
+  if ([1, 2, 3].includes(dayInDecade)) {
+    status = `TRABAJO · Bloque A (${dayInDecade}/3)`;
+  } else if (dayInDecade === 4) {
+    status = "MEDIA PAUSA · Día 4 (0.5)";
+    statusColor = "#facc15";
+  } else if ([5, 6, 7].includes(dayInDecade)) {
+    status = `TRABAJO · Bloque B (${dayInDecade - 4}/3)`;
+  } else {
+    const restNum = dayInDecade === 0 ? 3 : dayInDecade - 7;
+    status = `DESCANSO LARGO (${restNum}/3)`;
+    statusColor = "#4ade80";
+  }
+
+  // 2. Capa Astronómica Real (sin aproximaciones lineales)
+  const lon = getSolarLongitude(nowMs);
+  const seasonIdx = Math.floor(lon / 90) % 4;
+  const season = ESTACIONES_ECLIPTICAS[seasonIdx];
+
+  const nextEventMs = findNextCardinalMs(nowMs, season.targetDeg);
+  const daysToNextEvent = Math.ceil((nextEventMs - nowMs) / DAY_MS);
+
+  // Regla de 72 ciclos
+  const cyclesTo72 = 72 - (cycle % 72);
+
+  // Actualizar interfaz
+  document.documentElement.style.setProperty("--accent", season.color);
+  document.body.style.background = season.bg;
+
+  document.getElementById("seasonBadge").textContent = `${season.name} (λ ${lon.toFixed(1)}°)`;
+  document.getElementById("degText").textContent = `${dayOfYear}°`;
+  document.getElementById("cycleText").textContent = `CICLO ${cycle} UNIX`;
+  document.getElementById("dateTitle").textContent = `${MESES[monthIdx]} ${dayOfMonth}`;
+  
+  const stEl = document.getElementById("workStatus");
+  stEl.textContent = status;
+  stEl.style.color = statusColor;
+
+  document.getElementById("decadeText").textContent = `${decade}ª Década (Día ${dayInDecade === 0 ? 10 : dayInDecade}/10)`;
+  document.getElementById("resetText").textContent = `En ${cyclesTo72} ciclos (Ciclo ${cycle + cyclesTo72})`;
+  document.getElementById("orbitalText").textContent = `${season.nextEvent} (${daysToNextEvent}d)`;
+  document.getElementById("unixText").textContent = nowSec.toLocaleString("en-US");
+
+  // Actualizar arco y esfera
+  const circumference = 2 * Math.PI * 84;
+  const fraction = dayOfYear / 360;
+  const arc = document.getElementById("progressArc");
+  arc.style.stroke = season.color;
+  arc.style.strokeDashoffset = circumference * (1 - fraction);
+
+  const angleRad = fraction * 2 * Math.PI;
+  const orb = document.getElementById("orb");
+  orb.setAttribute("cx", 100 + 84 * Math.cos(angleRad));
+  orb.setAttribute("cy", 100 + 84 * Math.sin(angleRad));
+}
+
+render();
+setInterval(render, 1000);
+</script>
+
+</body>
+</html>
+'></iframe>
+
+
+<!-- === PARTE 8/10: VISTA 3 - Calendario Grande (Estilos y Estructura) === -->
+<iframe id="v2" class="vista" srcdoc='
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario 12/360</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#090d16;color:#f3f4f6;margin:0;padding:16px;display:flex;justify-content:center}
+.card{background:#111827;border:1px solid #1f2937;border-radius:20px;padding:1.2rem;max-width:760px;width:100%}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:.65rem}
+.title{font-size:1rem;font-weight:700;color:#38bdf8}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{background:#090d16;color:#e5e7eb;border:1px solid #374151;border-radius:10px;padding:5px 10px;font-size:.76rem;font-weight:700;cursor:pointer}
+.btn:hover{border-color:#38bdf8}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.72rem;color:#9ca3af;margin-bottom:.65rem}
+.sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.note{background:#090d16;border:1px solid #374151;border-radius:10px;padding:8px 10px;font-size:.78rem;color:#fde68a;margin-bottom:.85rem;min-height:2.4em;display:flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.m-card{background:#090d16;border:1px solid #1f2937;border-radius:12px;padding:8px}
+.m-name{font-size:.76rem;font-weight:700;color:#e5e7eb;margin-bottom:6px;display:flex;justify-content:space-between}
+.m-days{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
+.d-cell{font-size:.64rem;text-align:center;padding:4px 0 3px;border-radius:4px;cursor:pointer;user-select:none;border-top:2px solid transparent;font-variant-numeric:tabular-nums}
+.s-prim{background:rgba(34,197,94,.16);color:#bbf7d0}
+.s-ver{background:rgba(245,158,11,.20);color:#fde68a}
+.s-oto{background:rgba(234,88,12,.22);color:#fed7aa}
+.s-inv{background:rgba(56,189,248,.18);color:#bae6fd}
+.d-astro{border-top:2px solid #fbbf24;font-weight:800}
+.d-today{outline:2px solid #f8fafc;outline-offset:-2px;font-weight:800}
+.d-sel{box-shadow:inset 0 0 0 1px #fbbf24}
+.mark{display:block;font-size:.54rem;line-height:1;min-height:.65rem;color:#fde68a}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <div class="title" id="title">Ciclo --</div>
+    <div id="eqOto" style="font-size:.76rem;color:#fed7aa;font-weight:600">♎ --</div>
+    <div class="ctrls">
+      <button class="btn" onclick="stepCycle(-1)">−1</button>
+      <button class="btn" onclick="goToday()">Hoy</button>
+      <button class="btn" onclick="stepCycle(1)">+1</button>
+      <button class="btn" onclick="stepCycle(6)">+6</button>
+      <button class="btn" onclick="stepCycle(35)">+35</button>
+    </div>
+  </div>
+  <p style="margin:0 0 .6rem;font-size:.74rem;color:#9ca3af;line-height:1.35">
+    12 bloques iguales de 30 días; el color y los hitos siguen la órbita (~5.24 d/ciclo).<br>
+    Deja fuera bisiestos, reloj en vivo y horario de calle.
+  </p>
+  <div class="legend">
+    <span><i class="sw" style="background:#22c55e"></i>Primavera</span>
+    <span><i class="sw" style="background:#f59e0b"></i>Verano</span>
+    <span><i class="sw" style="background:#ea580c"></i>Otoño</span>
+    <span><i class="sw" style="background:#38bdf8"></i>Invierno</span>
+    <span>━ borde dorado: ♈ ♋ ♎ ♑ · P perihelio · A afelio</span>
+  </div>
+  <div class="note" id="note">Toca un día para ver su fecha civil y estado orbital.</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+
+<!-- === PARTE 9/10 CORREGIDA: VISTA 3 - Calendario Grande (Sincronizado con UNIX) === -->
+<script>
+var DAY_MS = 86400000.0;
+var ANCHOR = 0; // Epoch Unix exacto: 1 de enero de 1970 (Ciclo 0)
+var POETIC_OFFSET = 0; // Sin desfase: Ciclo 0 = Año cero Unix
+var MONTHS = [
+  "I·Unario","II·Binario","III·Ternario","IV·Cuaternario",
+  "V·Quinario","VI·Senario","VII·Septenario","VIII·Octonario",
+  "IX·Nonario","X·Decenario","XI·Undecenario","XII·Duodenario"
+];
+var S_CLS = ["s-prim", "s-ver", "s-oto", "s-inv"];
+var S_NAME = ["Primavera", "Verano", "Otoño", "Invierno"];
+var CARD_TARGETS = "0,90,180,270".split(",").map(Number);
+var CARD_SYM = ["♈", "♋", "♎", "♑"];
+var CARD_NAME = [
+  "Equinoccio de Primavera",
+  "Solsticio de Verano",
+  "Equinoccio de Otoño",
+  "Solsticio de Invierno"
+];
+
+function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+function sunState(ms) {
+  var d = ms / DAY_MS - 10957.5;
+  var rad = Math.PI / 180.0;
+  var g = (((357.52911 + 0.98560028 * d) % 360) + 360) % 360;
+  var q = (((280.46646 + 0.98564736 * d) % 360) + 360) % 360;
+  var gr = g * rad;
+  var lam = q + 1.914602 * Math.sin(gr) + 0.019993 * Math.sin(2 * gr) - 0.00569;
+  lam = ((lam % 360) + 360) % 360;
+  var rAU = 1.00014 - 0.01671 * Math.cos(gr) - 0.00014 * Math.cos(2 * gr);
+  return { lam: lam, rAU: rAU };
+}
+
+function angleDiff(a, target) {
+  return ((a - target + 540.0) % 360.0) - 180.0;
+}
+
+// Cálculo exacto en días Unix UTC (100% idéntico a Vista 1 y Vista 2)
+function todayRawDay() {
+  return Math.floor(Date.now() / DAY_MS);
+}
+
+var curRawDay = todayRawDay();
+var curRealCycle = Math.floor(curRawDay / 360);
+var curRealDoy = ((curRawDay % 360) + 360) % 360;
+var viewCycle = curRealCycle;
+var selectedK = curRealDoy;
+var lastCells = [];
+
+
+<!-- === PARTE 10/10: VISTA 3 (Cierre) + Lógica del Botón de Cambio === -->
+function computeCycle(cycleIdx) {
+  var startMs = ANCHOR + cycleIdx * 360 * DAY_MS;
+  var cells = [];
+
+  for (var k = 0; k < 360; k++) {
+    var t0 = startMs + k * DAY_MS;
+    var stMid = sunState(t0 + 0.5 * DAY_MS);
+    cells.push({
+      k: k,
+      t0: t0,
+      season: Math.floor(stMid.lam / 90.0) % 4,
+      lam: stMid.lam,
+      rAU: stMid.rAU,
+      marks: [],
+      labels: []
+    });
+  }
+
+  for (var k = 0; k < 360; k++) {
+    var t0 = cells[k].t0;
+    var l0 = sunState(t0).lam;
+    var l1 = sunState(t0 + DAY_MS).lam;
+    for (var i = 0; i < 4; i++) {
+      if (angleDiff(l0, CARD_TARGETS[i]) <= 0 && angleDiff(l1, CARD_TARGETS[i]) > 0) {
+        cells[k].marks.push(CARD_SYM[i]);
+        cells[k].labels.push(CARD_NAME[i]);
+      }
+    }
+
+    var rPrev = sunState(t0 - 0.5 * DAY_MS).rAU;
+    var rCur = cells[k].rAU;
+    var rNext = sunState(t0 + 1.5 * DAY_MS).rAU;
+    if (rCur < rPrev && rCur <= rNext) {
+      cells[k].marks.push("P");
+      cells[k].labels.push("Perihelio");
+    }
+    if (rCur > rPrev && rCur >= rNext) {
+      cells[k].marks.push("A");
+      cells[k].labels.push("Afelio");
+    }
+  }
+  return cells;
+}
+
+function showCell(k) {
+  selectedK = k;
+  var c = lastCells[k];
+  if (!c) return;
+  var dt = new Date(c.t0);
+  var gStr = pad(dt.getUTCDate()) + "/" + pad(dt.getUTCMonth() + 1) + "/" + dt.getUTCFullYear();
+  var mName = MONTHS[Math.floor(k / 30)];
+  var dom = (k % 30) + 1;
+  var extra = c.labels.length ? " • " + c.labels.join(" + ") : "";
+  document.getElementById("note").textContent =
+    mName + " " + dom + " (" + gStr + ") • " + S_NAME[c.season] +
+    " • λ " + c.lam.toFixed(1) + "° • r " + c.rAU.toFixed(4) + " UA" + extra;
+  render();
+}
+
+function autumnEquinoxUtcMs(cells) {
+  var t = null;
+  for (var k = 0; k < cells.length; k++) {
+    var l0 = sunState(cells[k].t0).lam;
+    var l1 = sunState(cells[k].t0 + DAY_MS).lam;
+    if (angleDiff(l0, 180.0) <= 0 && angleDiff(l1, 180.0) > 0) {
+      t = cells[k].t0 + 0.5 * DAY_MS;
+      break;
+    }
+  }
+  if (t === null) return null;
+  for (var i = 0; i < 6; i++) {
+    t -= (angleDiff(sunState(t).lam, 180.0) / 0.98564736) * DAY_MS;
+  }
+  return t;
+}
+
+function formatAutumnEq(cells) {
+  var ms = autumnEquinoxUtcMs(cells);
+  if (ms === null) return "♎ Sin equinoccio de otoño en este ciclo";
+  var dt = new Date(ms);
+  return "♎ " + pad(dt.getUTCDate()) + "/" + pad(dt.getUTCMonth() + 1) + "/" +
+    dt.getUTCFullYear() + " " + pad(dt.getUTCHours()) + ":" +
+    pad(dt.getUTCMinutes()) + ":" + pad(dt.getUTCSeconds()) + " UTC";
+}
+
+function render() {
+  lastCells = computeCycle(viewCycle);
+  var shownCycle = viewCycle + POETIC_OFFSET;
+  document.getElementById("title").textContent = "Ciclo " + shownCycle + " • 12 × 30 = 360";
+  document.getElementById("eqOto").textContent = formatAutumnEq(lastCells);
+
+  var html = "";
+  for (var m = 0; m < 12; m++) {
+    html += `<div class="m-card"><div class="m-name"><span>${MONTHS[m]}</span><span>30d</span></div><div class="m-days">`;
+    for (var d = 0; d < 30; d++) {
+      var k = m * 30 + d;
+      var c = lastCells[k];
+      var cls = "d-cell " + S_CLS[c.season];
+      if (c.marks.length) cls += " d-astro";
+      if (viewCycle === curRealCycle && k === curRealDoy) cls += " d-today";
+      if (k === selectedK) cls += " d-sel";
+      html += `<div class="${cls}" onclick="showCell(${k})">${d + 1}<span class="mark">${c.marks.join("")}</span></div>`;
+    }
+    html += "</div></div>";
+  }
+  document.getElementById("grid").innerHTML = html;
+}
+
+function stepCycle(delta) {
+  viewCycle += delta;
+  render();
+  showCell(selectedK);
+}
+
+function goToday() {
+  viewCycle = curRealCycle;
+  selectedK = curRealDoy;
+  render();
+  showCell(curRealDoy);
+}
+
+render();
+showCell(curRealDoy);
+</script>
+</body>
+</html>
+'></iframe>
+
+<script>
+  let vistaActual = 0;
+  const nombresVistas = [
+    "Vista 1/3 · Minimalista ↻",
+    "Vista 2/3 · Círculo 360° ↻",
+    "Vista 3/3 · Calendario ↻"
+  ];
+
+  function siguienteVista() {
+    document.getElementById("v" + vistaActual).classList.remove("activa");
+    vistaActual = (vistaActual + 1) % 3;
+    document.getElementById("v" + vistaActual).classList.add("activa");
+    document.getElementById("btn-cambiar").textContent = nombresVistas[vistaActual];
+  }
+</script>
+</body>
+</html>
