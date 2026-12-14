@@ -1,4 +1,4 @@
-<!-- === PARTE 1/10: Cabecera y Estilos del Contenedor Principal === -->
+<!-- === PARTE 1/6: Contenedor Principal y Estilos Base === -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,8 +17,6 @@
   iframe.vista.activa {
     display: block;
   }
-
-<!-- === PARTE 2/10: Estilos del Botón Flotante de Cambio === -->
   #btn-cambiar {
     position: fixed;
     bottom: 18px;
@@ -48,23 +46,72 @@
 
 <button id="btn-cambiar" onclick="siguienteVista()">Vista 1/3 · Minimalista ↻</button>
 
-<!-- === PARTE 3/10: VISTA 1 - Minimalista (Inicio) === -->
+
+<!-- === PARTE 2/6: VISTA 1 - Minimalista con Órbita, Globo y Luna === -->
 <iframe id="v0" class="vista activa" srcdoc='
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C360</title>
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d10;color:#eef2f6;font:600 clamp(2rem,8vw,4.5rem)/1.1 ui-monospace,SFMono-Regular,Menlo,monospace}
-  main{text-align:center}
-  small{display:block;margin-top:.8rem;font-size:.9rem;font-weight:400;opacity:.65}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d10;color:#eef2f6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  main{text-align:center;padding:20px;max-width:440px;width:100%}
+  #o{font-size:clamp(2.1rem,8vw,4.2rem);font-weight:700;line-height:1.1;letter-spacing:-0.02em}
+  small{display:block;margin-top:.75rem;font-size:.88rem;font-weight:400;opacity:.72}
+  .astro-dock{margin:1.6rem auto 0;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-family:system-ui,-apple-system,sans-serif}
+  .astro-meta{flex:1;min-width:0;font-size:.76rem;line-height:1.45}
+  .astro-meta strong{display:block;color:#e2e8f0;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .astro-meta span{color:#94a3b8;display:block}
+  .spheres{display:flex;align-items:center;gap:8px;flex-shrink:0}
 </style>
-<main><div id="o"></div><small id="s"></small></main>
+<main>
+  <div id="o"></div>
+  <small id="s"></small>
+  <div class="astro-dock">
+    <svg width="78" height="50" viewBox="0 0 82 52" style="flex-shrink:0">
+      <ellipse cx="41" cy="26" rx="35" ry="20" fill="none" stroke="#1e293b" stroke-width="3"/>
+      <path id="orbitArc" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="45.4" cy="26" rx="25.3" ry="14.5" fill="none" stroke="rgba(253,224,71,0.25)" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <circle cx="57" cy="26" r="5.2" fill="#FFF5E4"/>
+      <circle id="venusDot" cx="67" cy="26" r="2.5" fill="#fde047"/>
+      <circle id="earthDot" cx="76" cy="26" r="3.8" fill="#38bdf8"/>
+    </svg>
+    <div class="astro-meta">
+      <strong id="moonInfo">🌕 --</strong>
+      <span id="venusInfo">♀ --</span>
+    </div>
+    <div class="spheres">
+      <canvas id="earthGlobe" width="84" height="84" style="width:38px;height:38px;border-radius:50%"></canvas>
+      <svg width="38" height="38" viewBox="0 0 100 100">
+        <defs>
+          <clipPath id="moonClip"><circle cx="50" cy="50" r="42"/></clipPath>
+          <filter id="moonBlur"><feGaussianBlur stdDeviation="1.5"/></filter>
+        </defs>
+        <circle cx="50" cy="50" r="42" fill="#182030" stroke="#334155" stroke-width="2.5"/>
+        <g clip-path="url(#moonClip)" filter="url(#moonBlur)">
+          <path id="moonBase" d="" fill="#f1f5f9"/>
+          <ellipse id="moonTerm" cx="50" cy="50" rx="0" ry="42" fill="#f1f5f9"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</main>
+
+
+<!-- === PARTE 3/6: VISTA 1 - Motor Astronómico Unificado === -->
 <script>
 const M=["Unario","Binario","Ternario","Cuaternario","Quinario","Senario","Septenario","Octonario","Novenario","Decenario","Undecenario","Duodenario"];
+const ZODIAC=["Aries","Tauro","Géminis","Cáncer","Leo","Virgo","Libra","Escorpio","Sagitario","Capricornio","Acuario","Piscis"];
+const LAND=[
+  "-130,55 -115,62 -80,62 -65,48 -80,25 -95,18 -85,10 -78,12 -98,20 -112,30 -124,45",
+  "-78,10 -62,8 -38,-6 -42,-22 -56,-36 -68,-52 -74,-42 -78,-15 -80,2",
+  "-10,36 0,43 10,45 25,42 35,55 25,65 10,60 -5,50",
+  "-15,32 10,36 32,30 48,12 40,-15 28,-33 16,-32 10,-5 -5,6 -16,15",
+  "35,55 65,68 115,68 145,60 135,35 115,22 102,12 85,22 72,20 55,25 40,38",
+  "115,-22 132,-14 150,-22 148,-36 130,-34 116,-32"
+];
 const R=Math.PI/180,mod=(a,b)=>((a%b)+b)%b;
 
-<!-- === PARTE 4/10: VISTA 1 - Lógica y Cierre === -->
 function sol(ms){
   const d=ms/864e5-10957.5;
   const g=mod(357.52911+.98560028*d,360)*R;
@@ -73,6 +120,7 @@ function sol(ms){
   const au=1.00014-.01671*Math.cos(g)-.00014*Math.cos(2*g);
   return{lon,au,g:mod(g/R,360)};
 }
+
 function emoji(lon,g){
   const near=(a,b)=>Math.abs(mod(a-b+180,360)-180)<.6;
   if(near(g,0))return["🔥","Perihelio"];
@@ -86,6 +134,90 @@ function emoji(lon,g){
   if(lon<270)return["🟠","180°–270°"];
   return["🔵","270°–360°"];
 }
+
+function updatePlanets(ms,lonSunDeg){
+  const t=(ms-946728000000)/(36525*864e5);
+  const L=mod(181.979801+58517.815676*t,360)*R;
+  const piV=mod(131.563703+.0048746*t,360)*R;
+  const eV=.00677192-.000047765*t;
+  const Mv=L-piV;
+  const eqC=(2*eV-.25*eV**3)*Math.sin(Mv)+1.25*eV**2*Math.sin(2*Mv);
+  const lonV=L+eqC;
+  const rv=(.72333199*(1-eV*eV))/(1+eV*Math.cos(Mv+eqC));
+
+  venusDot.setAttribute("cx",(45.4+25.3*Math.cos(lonV)).toFixed(2));
+  venusDot.setAttribute("cy",(26+14.5*Math.sin(lonV)).toFixed(2));
+
+  const angE=lonSunDeg*R;
+  const x2=41+35*Math.cos(angE),y2=26+20*Math.sin(angE);
+  const large=lonSunDeg>180?1:0;
+  orbitArc.setAttribute("d",`M 76 26 A 35 20 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`);
+  earthDot.setAttribute("cx",x2.toFixed(2));
+  earthDot.setAttribute("cy",y2.toFixed(2));
+
+  const Me=mod(357.529109+35999.0502909*t,360)*R;
+  const Le=mod(100.466457+35999.3728565*t,360)*R+.033416*Math.sin(Me);
+  const re=1.000001*(1-.0167086*Math.cos(Me));
+  const geoV=mod(Math.atan2(rv*Math.sin(lonV)-re*Math.sin(Le),rv*Math.cos(lonV)-re*Math.cos(Le))/R,360);
+  venusInfo.textContent=`♀ Venus en ${ZODIAC[Math.floor(geoV/30)]}`;
+}
+
+function updateMoonAndEarth(ms,appLonSunRad){
+  const t=(ms-946728000000)/(36525*864e5);
+  const Lm=mod(218.3165+481267.8813*t,360)*R;
+  const Mm=mod(134.9634+477198.8676*t,360)*R;
+  const D=mod(297.8502+445267.1115*t,360)*R;
+  const F=mod(93.2720+483202.0175*t,360)*R;
+
+  const lonM=Lm+(6.289*Math.sin(Mm)+1.274*Math.sin(2*D-Mm)+.658*Math.sin(2*D))*R;
+  const latM=(5.145*Math.sin(F)+.173*Math.sin(2*D-F))*R;
+  const rRE=60.27-3.28*Math.cos(Mm)-.58*Math.cos(2*D-Mm);
+  const ph=mod(lonM-appLonSunRad,Math.PI*2)/(Math.PI*2);
+  const illum=.5*(1-Math.cos(latM)*Math.cos(lonM-appLonSunRad));
+  const distKm=Math.round(rRE*6378.137);
+  const pct=Math.round(illum*100);
+
+  let tag="Luna";
+  if(illum>=.96&&Math.abs(latM/R)<1.1)tag="🩸 Eclipse Lunar";
+  else if(illum>=.96&&rRE<=56.8)tag="✨ Superluna";
+  else if(illum>=.96&&rRE>=63.4)tag="🔹 Microluna";
+  else if(illum<=.02)tag="🌑 Nueva";
+  else if(illum>=.98)tag="🌕 Llena";
+  else if(ph<.5)tag=illum<.45?"🌒 Creciente":illum<=.55?"🌓 Cuarto Crec.":"🌔 Gibosa Crec.";
+  else tag=illum>.55?"🌖 Gibosa Meng.":illum>=.45?"🌗 Cuarto Meng.":"🌘 Menguante";
+
+  moonInfo.textContent=`${tag} · ${pct}% (${distKm.toLocaleString()} km)`;
+  moonBase.setAttribute("d",ph<=.5?"M 50 8 A 42 42 0 0 1 50 92 Z":"M 50 8 A 42 42 0 0 0 50 92 Z");
+  moonTerm.setAttribute("rx",(Math.abs(Math.cos(2*Math.PI*ph))*42).toFixed(2));
+  moonTerm.setAttribute("fill",illum>=.5?"#f1f5f9":"#182030");
+
+  const g=earthGlobe.getContext("2d"),W=84,R_G=37,cx=42,cy=42;
+  g.clearRect(0,0,W,W);g.save();g.beginPath();g.arc(cx,cy,R_G,0,Math.PI*2);g.clip();
+  const oc=g.createRadialGradient(cx+10,cy-8,4,cx,cy,R_G);
+  oc.addColorStop(0,"#1d4ed8");oc.addColorStop(1,"#0c1e3a");
+  g.fillStyle=oc;g.fillRect(0,0,W,W);
+
+  const utcSec=(ms%864e5)/1000;
+  const subLon=((12-(utcSec/3600))*15)*R;
+  g.fillStyle="#34d399";
+  for(const row of LAND){
+    let st=false;g.beginPath();
+    for(const p of row.split(" ")){
+      const [lo,la]=p.split(",").map(Number);
+      const lon=lo*R-subLon,lat=la*R;
+      if(Math.cos(lat)*Math.cos(lon)>-.15){
+        const x=cx+R_G*Math.cos(lat)*Math.sin(lon),y=cy-R_G*Math.sin(lat);
+        if(!st){g.moveTo(x,y);st=true}else g.lineTo(x,y);
+      }
+    }
+    if(st){g.closePath();g.fill()}
+  }
+  const sh=g.createLinearGradient(cx-R_G,0,cx-R_G+24,0);
+  sh.addColorStop(0,"rgba(4,7,15,.92)");sh.addColorStop(.55,"rgba(4,7,15,.68)");sh.addColorStop(1,"rgba(4,7,15,0)");
+  g.fillStyle=sh;g.fillRect(0,0,W,W);g.restore();
+  g.strokeStyle="rgba(56,189,248,.45)";g.lineWidth=2.5;g.beginPath();g.arc(cx,cy,R_G,0,Math.PI*2);g.stroke();
+}
+
 function tick(){
   const now=Date.now();
   const dias=Math.floor(now/864e5);
@@ -96,6 +228,8 @@ function tick(){
   const [em,fase]=emoji(lon,g);
   o.textContent=`C${c}.${m}.${d} ${em}`;
   s.textContent=`${M[m-1]} · λ ${lon.toFixed(2)}° · ${au.toFixed(4)} UA · ${fase}`;
+  updatePlanets(now,lon);
+  updateMoonAndEarth(now,lon*R);
 }
 tick();
 setInterval(tick,1000);
@@ -103,7 +237,7 @@ setInterval(tick,1000);
 '></iframe>
 
 
-<!-- === PARTE 5/10: VISTA 2 - Círculo de 360° (Estilos y Estructura) === -->
+<!-- === PARTE 4/6: VISTA 2 - Círculo de 360° === -->
 <iframe id="v1" class="vista" srcdoc='
 <!DOCTYPE html>
 <html lang="es">
@@ -273,14 +407,12 @@ setInterval(tick,1000);
   </div>
 </div>
 
-<!-- === PARTES 6 y 7/10 BLINDADAS: VISTA 2 - Motor Astronómico Real === -->
 <script>
 const MESES = [
   "Unario", "Binario", "Ternario", "Cuaternario", "Quinario", "Senario",
   "Septenario", "Octonario", "Nonario", "Decenario", "Undecenario", "Duodenario"
 ];
 
-// Ordenado por cuadrantes eclípticos reales: 0° (Primavera), 90° (Verano), 180° (Otoño), 270° (Invierno)
 const ESTACIONES_ECLIPTICAS = [
   { name: "BROTE / PRIMAVERA", color: "#4ade80", bg: "#081a12", nextEvent: "Solsticio Verano", targetDeg: 90 },
   { name: "SOL ALTO / VERANO", color: "#facc15", bg: "#1c1808", nextEvent: "Equinoccio Otoño", targetDeg: 180 },
@@ -292,16 +424,14 @@ const DAY_MS = 86400000;
 const RAD = Math.PI / 180;
 const mod = (a, b) => ((a % b) + b) % b;
 
-// Ecuación orbital exacta (idéntica a Vistas 1 y 3)
 function getSolarLongitude(ms) {
-  const d = ms / DAY_MS - 10957.5; // Días desde J2000.0
+  const d = ms / DAY_MS - 10957.5;
   const g = mod(357.52911 + 0.98560028 * d, 360) * RAD;
   const q = mod(280.46646 + 0.98564736 * d, 360);
   const lam = q + 1.914602 * Math.sin(g) + 0.019993 * Math.sin(2 * g) + 0.000289 * Math.sin(3 * g);
   return mod(lam, 360);
 }
 
-// Convergencia iterativa para hallar el segundo exacto del próximo solsticio/equinoccio
 function findNextCardinalMs(nowMs, targetDeg) {
   const currentLon = getSolarLongitude(nowMs);
   const degRemaining = mod(targetDeg - currentLon, 360) || 360;
@@ -326,15 +456,13 @@ function render() {
   const nowSec = Math.floor(nowMs / 1000);
   const totalDays = Math.floor(nowMs / DAY_MS);
 
-  // 1. Capa Civil Determinista UNIX-360
   const cycle = Math.floor(totalDays / 360);
-  const dayOfYear = mod(totalDays, 360); // 0° a 359°
+  const dayOfYear = mod(totalDays, 360);
   const monthIdx = Math.floor(dayOfYear / 30);
   const dayOfMonth = (dayOfYear % 30) + 1;
   const decade = Math.ceil(dayOfMonth / 10);
   const dayInDecade = dayOfMonth % 10;
 
-  // Estándar laboral: 3 trabajo, 0.5 pausa, 3 trabajo, 3 descanso
   let status = "";
   let statusColor = "#f0f4f8";
   if ([1, 2, 3].includes(dayInDecade)) {
@@ -350,18 +478,14 @@ function render() {
     statusColor = "#4ade80";
   }
 
-  // 2. Capa Astronómica Real (sin aproximaciones lineales)
   const lon = getSolarLongitude(nowMs);
   const seasonIdx = Math.floor(lon / 90) % 4;
   const season = ESTACIONES_ECLIPTICAS[seasonIdx];
 
   const nextEventMs = findNextCardinalMs(nowMs, season.targetDeg);
   const daysToNextEvent = Math.ceil((nextEventMs - nowMs) / DAY_MS);
-
-  // Regla de 72 ciclos
   const cyclesTo72 = 72 - (cycle % 72);
 
-  // Actualizar interfaz
   document.documentElement.style.setProperty("--accent", season.color);
   document.body.style.background = season.bg;
 
@@ -379,7 +503,6 @@ function render() {
   document.getElementById("orbitalText").textContent = `${season.nextEvent} (${daysToNextEvent}d)`;
   document.getElementById("unixText").textContent = nowSec.toLocaleString("en-US");
 
-  // Actualizar arco y esfera
   const circumference = 2 * Math.PI * 84;
   const fraction = dayOfYear / 360;
   const arc = document.getElementById("progressArc");
@@ -401,7 +524,7 @@ setInterval(render, 1000);
 '></iframe>
 
 
-<!-- === PARTE 8/10: VISTA 3 - Calendario Grande (Estilos y Estructura) === -->
+<!-- === PARTE 5/6: VISTA 3 - Calendario 12/360 (Estructura y Variables) === -->
 <iframe id="v2" class="vista" srcdoc='
 <!DOCTYPE html>
 <html lang="es">
@@ -464,12 +587,10 @@ body{font-family:system-ui,sans-serif;background:#090d16;color:#f3f4f6;margin:0;
   <div class="grid" id="grid"></div>
 </div>
 
-
-<!-- === PARTE 9/10 CORREGIDA: VISTA 3 - Calendario Grande (Sincronizado con UNIX) === -->
 <script>
 var DAY_MS = 86400000.0;
-var ANCHOR = 0; // Epoch Unix exacto: 1 de enero de 1970 (Ciclo 0)
-var POETIC_OFFSET = 0; // Sin desfase: Ciclo 0 = Año cero Unix
+var ANCHOR = 0;
+var POETIC_OFFSET = 0;
 var MONTHS = [
   "I·Unario","II·Binario","III·Ternario","IV·Cuaternario",
   "V·Quinario","VI·Senario","VII·Septenario","VIII·Octonario",
@@ -504,7 +625,6 @@ function angleDiff(a, target) {
   return ((a - target + 540.0) % 360.0) - 180.0;
 }
 
-// Cálculo exacto en días Unix UTC (100% idéntico a Vista 1 y Vista 2)
 function todayRawDay() {
   return Math.floor(Date.now() / DAY_MS);
 }
@@ -517,7 +637,7 @@ var selectedK = curRealDoy;
 var lastCells = [];
 
 
-<!-- === PARTE 10/10: VISTA 3 (Cierre) + Lógica del Botón de Cambio === -->
+<!-- === PARTE 6/6: VISTA 3 (Cierre) y Lógica del Botón de Cambio === -->
 function computeCycle(cycleIdx) {
   var startMs = ANCHOR + cycleIdx * 360 * DAY_MS;
   var cells = [];
