@@ -1,12 +1,17 @@
-# UNIX360
-PMV de reforma calendárica determinista (12×30 = 360 días) anclado al Epoch Unix (1970). Desacopla la aritmética civil regular de la mecánica orbital real mediante longitud eclíptica solar (λ) en tiempo real.
+# 🟪 RUMPGESTKERLAGT // UNIX-360 · REFORMA CALENDÁRICA DETERMINISTA
 
+> **PROTOCOLO DE CANON ABIERTO (CC0 — DOMINIO PÚBLICO):**  
+> *Base histórica fija de Rumptkgest (1890–1929); libre expansión a partir de 1930. Código y arquitectura temporal liberados bajo Dominio Público (CC0 1.0).*
 
-# UNIX-360 · Arquitectura de Transición Calendárica Determinista
+## 🧭 Propósito Ideológico y Técnico (Tiempo como Geometría de Cero Error)
+**«La aritmética humana debe ser exacta; la órbita terrestre debe medirse por separado.»**  
+Impuesto originalmente en el Año Cero (1900) tras abolir el calendario gregoriano y actualizado como estándar computacional continuo anclado al **Epoch Unix (1970)**, **UNIX-360** elimina las anomalías históricas (meses irregulares de 28/30/31 días y años bisiestos). Divide el tiempo civil en **12 bloques simétricos de 30 días (`360°`)** con décadas laborales equilibradas (`3 - ½ - 3 - 3`), desacoplando la contabilidad cotidiana de la posición orbital real de la Tierra ($\lambda$).
 
-> **Producto Mínimo Viable (PMV)** de soporte empírico para la reforma teórica del tiempo civil: desacoplamiento entre la contabilidad aritmética humana y la mecánica orbital mediante el estándar Unix (*Epoch* `1970-01-01T00:00:00Z`).
+* **Suite Interactiva en Vivo:** [https://kautrs.github.io/UNIX360/](https://kautrs.github.io/UNIX360/)
+* **Folio de Referencia:** `DOC-MET-01.0` · Estándar de Ingeniería de Cero Error.
 
 ---
+
 
 ## 1. Tesis Central
 
